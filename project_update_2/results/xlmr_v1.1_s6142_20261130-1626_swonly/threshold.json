@@ -1,0 +1,10 @@
+{
+  "threshold": 0.34,
+  "validation_switch_f1": 0.6707933299646286,
+  "validation_switch_f1_at_0.5": 0.6592146746918888,
+  "grid": [
+    0.05,
+    0.95,
+    0.01
+  ]
+}

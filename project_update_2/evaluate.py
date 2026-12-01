@@ -6,9 +6,9 @@ Usage (from repo root):
   python project_update_2/evaluate.py --run project_update_2/runs/<run_id> --split test \
       --data D/labeled_tokens.jsonl
 
-Reads   <run>/predictions_<split>.jsonl and <run>/predictions_<split>_meta.json (for the threshold);
+Reads   <run>/predictions_<split><suffix>.jsonl and <run>/predictions_<split><suffix>_meta.json (for the threshold);
         --data (optional, local only): the labeled_tokens.jsonl the run used, for the boundary groups
-Writes  <run>/metrics_<split>.json (aggregate numbers only, no text)
+Writes  <run>/metrics_<split><suffix>.json (aggregate numbers only, no text)
 
 All switch/duration numbers come from score_group() in the frozen baseline file
 deliverables/cora/logistic_regression/metrics.py, and the punctuation groups come from
@@ -97,12 +97,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--run', required=True, help='run directory with predictions_<split>.jsonl')
     p.add_argument('--split', choices=['validation', 'test'], required=True)
+    p.add_argument('--suffix', default='', help='file name suffix, e.g. _perhead for predict.py --dur-checkpoint output')
     p.add_argument('--data', help='local labeled_tokens.jsonl used by the run; enables by_boundary')
     a = p.parse_args()
 
     # 1. Read predictions and the threshold they were made with.
-    rows = read_jsonl(os.path.join(a.run, f'predictions_{a.split}.jsonl'))
-    with open(os.path.join(a.run, f'predictions_{a.split}_meta.json'), encoding='utf-8') as f:
+    rows = read_jsonl(os.path.join(a.run, f'predictions_{a.split}{a.suffix}.jsonl'))
+    with open(os.path.join(a.run, f'predictions_{a.split}{a.suffix}_meta.json'), encoding='utf-8') as f:
         meta = json.load(f)
     threshold = meta['threshold']
     coverage = {k: meta.get(k) for k in COVERAGE_FIELDS}
@@ -152,7 +153,7 @@ def main():
            'split': a.split, 'threshold': threshold, 'n_positions': len(rows), 'coverage': coverage,
            'pooled': pooled, 'per_pair': per_pair, 'by_lid_method': by_lid_method, 'by_boundary': by_boundary,
            'universality': universality}
-    path = os.path.join(a.run, f'metrics_{a.split}.json')
+    path = os.path.join(a.run, f'metrics_{a.split}{a.suffix}.json')
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(out, f, indent=2)
     print(f'{a.split}: switch F1 {pooled["switch_f1"]:.4f} (P {pooled["precision"]:.4f} R {pooled["recall"]:.4f}) '

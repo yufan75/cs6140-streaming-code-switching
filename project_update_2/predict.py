@@ -8,12 +8,18 @@ Usage (from repo root):
   .venv-train/Scripts/python.exe project_update_2/predict.py --run project_update_2/runs/mbert \
       --data D/labeled_tokens.jsonl --splits D/splits.jsonl --split test
 
+  # 3. Optional per-head mode: switch outputs from best.pt, duration outputs from best_dur.pt.
+  #    Needs threshold.json from step 1. Writes the *_perhead files; the normal files stay unchanged.
+  .venv-train/Scripts/python.exe project_update_2/predict.py --run project_update_2/runs/mbert \
+      --data D/labeled_tokens.jsonl --splits D/splits.jsonl --split validation --dur-checkpoint best_dur.pt
+
 Outputs in --run:
   predictions_<split>.jsonl       one line per position with a valid switch label
   predictions_<split>_meta.json   run, split, threshold, counts, and coverage:
                                   n_valid_labels_total (valid switch labels before truncation),
                                   n_dropped_by_truncation (= n_valid_labels_total - n_positions),
                                   n_switches_dropped_by_truncation
+  predictions_<split>_perhead.jsonl and predictions_<split>_perhead_meta.json   only with --dur-checkpoint
   threshold.json                  written only by --tune-threshold on validation
 
 Each prediction line:
@@ -80,10 +86,16 @@ def main():
     p.add_argument('--splits', required=True)
     p.add_argument('--split', choices=['validation', 'test'], required=True)
     p.add_argument('--tune-threshold', action='store_true', help='validation only: choose the threshold')
+    p.add_argument('--dur-checkpoint', default=None,
+                   help='file name in --run (e.g. best_dur.pt): p_duration and duration_pred come from it, '
+                        'switch outputs still come from best.pt')
     p.add_argument('--batch-size', type=int, default=32)
     a = p.parse_args()
     if a.tune_threshold and a.split != 'validation':
         raise SystemExit('The threshold may only be chosen on the validation split.')
+    if a.dur_checkpoint and a.tune_threshold:
+        raise SystemExit('--dur-checkpoint reuses threshold.json; run --tune-threshold without it.')
+    suffix = '_perhead' if a.dur_checkpoint else ''
     threshold_file = os.path.join(a.run, 'threshold.json')
     if not a.tune_threshold and not os.path.exists(threshold_file):
         raise SystemExit('No threshold.json: run --split validation --tune-threshold first.')
@@ -91,6 +103,13 @@ def main():
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     ckpt = torch.load(os.path.join(a.run, 'best.pt'), map_location='cpu', weights_only=False)
     cfg = ckpt['config']
+    dur_ckpt = None
+    if a.dur_checkpoint:
+        dur_ckpt = torch.load(os.path.join(a.run, a.dur_checkpoint), map_location='cpu', weights_only=False)
+        keys = ('backbone', 'max_len', 'tokenizer_sha256', 'data_sha256', 'seed')
+        diff = [k for k in keys if dur_ckpt['config'].get(k) != cfg.get(k)]
+        if diff:
+            raise SystemExit(f'best.pt and the duration checkpoint come from different runs: {diff}')
     tokenizer = AutoTokenizer.from_pretrained(BACKBONES[cfg['backbone']])
     check_tokenizer(a.data, tokenizer, cfg['backbone'])    # stop before loading the model weights
     collate = Collator.from_tokenizer(tokenizer, cfg['max_len'])
@@ -98,7 +117,15 @@ def main():
     model.load_state_dict(ckpt['model'])
     model.to(device)
     rows = load_rows(a.data, a.splits, a.split)
-    preds = predict(model, DataLoader(SequenceDataset(rows), batch_size=a.batch_size, collate_fn=collate), device)
+    loader = DataLoader(SequenceDataset(rows), batch_size=a.batch_size, collate_fn=collate)
+    preds = predict(model, loader, device)
+    if dur_ckpt is not None:
+        dur_model = DualHeadModel(cfg['backbone'], dropout=0.0)
+        dur_model.load_state_dict(dur_ckpt['model'])
+        dur_preds = predict(dur_model.to(device), loader, device)
+        for r, d in zip(preds, dur_preds):
+            assert (r['sequence_id'], r['position']) == (d['sequence_id'], d['position'])
+            r['p_duration'], r['duration_pred'] = d['p_duration'], d['duration_pred']
 
     if a.tune_threshold:
         scores = {float(t): switch_f1(preds, t) for t in THRESHOLDS}
@@ -112,7 +139,7 @@ def main():
     for r in preds:
         r['switch_pred'] = int(r['p_switch'] >= threshold)
 
-    path = os.path.join(a.run, f'predictions_{a.split}.jsonl')
+    path = os.path.join(a.run, f'predictions_{a.split}{suffix}.jsonl')
     with open(path, 'w', encoding='utf-8') as f:
         for r in preds:
             f.write(json.dumps(r) + '\n')
@@ -126,7 +153,10 @@ def main():
             'max_len': cfg['max_len'], 'n_valid_labels_total': n_valid_total,
             'n_dropped_by_truncation': n_valid_total - len(preds),
             'n_switches_dropped_by_truncation': n_switches_total - n_true_switches}
-    with open(os.path.join(a.run, f'predictions_{a.split}_meta.json'), 'w', encoding='utf-8') as f:
+    if dur_ckpt is not None:
+        meta.update({'dur_checkpoint': a.dur_checkpoint, 'switch_checkpoint_epoch': ckpt['epoch'],
+                     'duration_checkpoint_epoch': dur_ckpt['epoch']})
+    with open(os.path.join(a.run, f'predictions_{a.split}{suffix}_meta.json'), 'w', encoding='utf-8') as f:
         json.dump(meta, f, indent=2)
 
     # Quick sanity summary. The official metrics come from the team evaluation code.

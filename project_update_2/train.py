@@ -3,7 +3,10 @@
 Outputs in --out:
   config.json      every setting of this run (reproducibility)
   train_log.jsonl  one line per training step (losses, lr) and one line per validation pass
-  best.pt          model weights of the best epoch (git-ignored: *.pt)
+  best.pt          model weights of the epoch with the best validation switch F1 (git-ignored: *.pt)
+  best_dur.pt      same format, epoch with the best validation duration_acc (git-ignored: *.pt);
+                   not written with --lambda-dur 0 or --overfit
+  The last line of train_log.jsonl has best_switch_epoch and best_duration_epoch.
 
 Examples (from repo root):
   # Sanity check: overfit 32 training sequences
@@ -158,6 +161,8 @@ def main():
 
     log = open(os.path.join(args.out, 'train_log.jsonl'), 'w', encoding='utf-8')
     best_f1, step, start = -1.0, 0, time.time()
+    save_dur = args.lambda_dur > 0 and not args.overfit
+    best_dur_acc, best_switch_epoch, best_duration_epoch = -1.0, None, None
     model.train()
     for epoch in range(1, epochs + 1):
         for batch in train_loader:
@@ -185,9 +190,15 @@ def main():
         improved = metrics['switch_f1'] > best_f1
         if improved:
             best_f1 = metrics['switch_f1']
+            best_switch_epoch = epoch
         if improved and not args.overfit:          # overfit runs are sanity checks; no checkpoint
             torch.save({'model': model.state_dict(), 'epoch': epoch, 'step': step, 'config': config},
                        os.path.join(args.out, 'best.pt'))
+        if save_dur and metrics['duration_acc'] > best_dur_acc:     # strictly greater: ties keep the earlier epoch
+            best_dur_acc = metrics['duration_acc']
+            best_duration_epoch = epoch
+            torch.save({'model': model.state_dict(), 'epoch': epoch, 'step': step, 'config': config},
+                       os.path.join(args.out, 'best_dur.pt'))
         if not args.overfit or epoch % 10 == 0 or step >= total_steps:
             print(f'epoch {epoch:3d} step {step:5d} | val L_sw {metrics["loss_switch"]:.4f} '
                   f'L_dur {metrics["loss_duration"]:.4f} | F1 {metrics["switch_f1"]:.3f} '
@@ -196,6 +207,8 @@ def main():
                   f'| {time.time() - start:.0f}s')
         if step >= total_steps:
             break
+    log.write(json.dumps({'split': 'summary', 'best_switch_epoch': best_switch_epoch,
+                          'best_duration_epoch': best_duration_epoch}) + '\n')
     log.close()
     print(f'done: best validation switch F1 = {best_f1:.4f}, {time.time() - start:.0f}s')
 

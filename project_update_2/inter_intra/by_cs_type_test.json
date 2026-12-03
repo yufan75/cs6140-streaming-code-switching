@@ -1,0 +1,914 @@
+{
+  "per_run": {
+    "mbert_v1.1_s6140_20261130-1508": {
+      "backbone": "mbert",
+      "seed": "6140",
+      "variant": "multitask",
+      "missing_cs_type": 0,
+      "by_cs_type": {
+        "tag": {
+          "positions": 16663,
+          "true_switches": 1268,
+          "switch_rate": 0.07609674128308228,
+          "precision": 0.6910153396639883,
+          "recall": 0.7460567823343849,
+          "switch_f1": 0.7174819871065605,
+          "duration_acc": 0.5411861614497528,
+          "macro_pair_switch_f1": 0.7527386376935584,
+          "pairs": 14
+        },
+        "intra": {
+          "positions": 20465,
+          "true_switches": 1546,
+          "switch_rate": 0.07554361104324456,
+          "precision": 0.5482005141388174,
+          "recall": 0.5517464424320828,
+          "switch_f1": 0.5499677627337202,
+          "duration_acc": 0.5216494845360825,
+          "macro_pair_switch_f1": 0.5361988806239847,
+          "pairs": 14
+        },
+        "inter": {
+          "positions": 18538,
+          "true_switches": 860,
+          "switch_rate": 0.04639119646132269,
+          "precision": 0.6605995717344754,
+          "recall": 0.7174418604651163,
+          "switch_f1": 0.6878483835005574,
+          "duration_acc": 0.7578419071518193,
+          "macro_pair_switch_f1": 0.7240667294845468,
+          "pairs": 14
+        }
+      }
+    },
+    "mbert_v1.1_s6140_20261130-1514_swonly": {
+      "backbone": "mbert",
+      "seed": "6140",
+      "variant": "switch-only",
+      "missing_cs_type": 0,
+      "by_cs_type": {
+        "tag": {
+          "positions": 16663,
+          "true_switches": 1268,
+          "switch_rate": 0.07609674128308228,
+          "precision": 0.7195301027900147,
+          "recall": 0.7728706624605678,
+          "switch_f1": 0.7452471482889734,
+          "duration_acc": 0.1985172981878089,
+          "macro_pair_switch_f1": 0.7714399485080445,
+          "pairs": 14
+        },
+        "intra": {
+          "positions": 20465,
+          "true_switches": 1546,
+          "switch_rate": 0.07554361104324456,
+          "precision": 0.5499070055796652,
+          "recall": 0.573738680465718,
+          "switch_f1": 0.5615701171256727,
+          "duration_acc": 0.38075601374570445,
+          "macro_pair_switch_f1": 0.5525071443755557,
+          "pairs": 14
+        },
+        "inter": {
+          "positions": 18538,
+          "true_switches": 860,
+          "switch_rate": 0.04639119646132269,
+          "precision": 0.6822033898305084,
+          "recall": 0.7488372093023256,
+          "switch_f1": 0.7139689578713969,
+          "duration_acc": 0.17565872020075282,
+          "macro_pair_switch_f1": 0.7426528394094112,
+          "pairs": 14
+        }
+      }
+    },
+    "mbert_v1.1_s6141_20261130-1520": {
+      "backbone": "mbert",
+      "seed": "6141",
+      "variant": "multitask",
+      "missing_cs_type": 0,
+      "by_cs_type": {
+        "tag": {
+          "positions": 16663,
+          "true_switches": 1268,
+          "switch_rate": 0.07609674128308228,
+          "precision": 0.6855482933914306,
+          "recall": 0.7444794952681388,
+          "switch_f1": 0.7137996219281664,
+          "duration_acc": 0.5378912685337727,
+          "macro_pair_switch_f1": 0.7511026231470055,
+          "pairs": 14
+        },
+        "intra": {
+          "positions": 20465,
+          "true_switches": 1546,
+          "switch_rate": 0.07554361104324456,
+          "precision": 0.5379786566227244,
+          "recall": 0.5543337645536869,
+          "switch_f1": 0.5460337687161516,
+          "duration_acc": 0.5175257731958763,
+          "macro_pair_switch_f1": 0.5367359609134421,
+          "pairs": 14
+        },
+        "inter": {
+          "positions": 18538,
+          "true_switches": 860,
+          "switch_rate": 0.04639119646132269,
+          "precision": 0.6760869565217391,
+          "recall": 0.7232558139534884,
+          "switch_f1": 0.698876404494382,
+          "duration_acc": 0.7478042659974906,
+          "macro_pair_switch_f1": 0.7334773328008196,
+          "pairs": 14
+        }
+      }
+    },
+    "mbert_v1.1_s6141_20261130-1527_swonly": {
+      "backbone": "mbert",
+      "seed": "6141",
+      "variant": "switch-only",
+      "missing_cs_type": 0,
+      "by_cs_type": {
+        "tag": {
+          "positions": 16663,
+          "true_switches": 1268,
+          "switch_rate": 0.07609674128308228,
+          "precision": 0.7067238912732475,
+          "recall": 0.7791798107255521,
+          "switch_f1": 0.741185296324081,
+          "duration_acc": 0.22487644151565075,
+          "macro_pair_switch_f1": 0.7682948638088397,
+          "pairs": 14
+        },
+        "intra": {
+          "positions": 20465,
+          "true_switches": 1546,
+          "switch_rate": 0.07554361104324456,
+          "precision": 0.5456140350877193,
+          "recall": 0.6034928848641656,
+          "switch_f1": 0.5730958230958231,
+          "duration_acc": 0.38213058419243984,
+          "macro_pair_switch_f1": 0.5628707909512047,
+          "pairs": 14
+        },
+        "inter": {
+          "positions": 18538,
+          "true_switches": 860,
+          "switch_rate": 0.04639119646132269,
+          "precision": 0.6817226890756303,
+          "recall": 0.7546511627906977,
+          "switch_f1": 0.7163355408388521,
+          "duration_acc": 0.4015056461731493,
+          "macro_pair_switch_f1": 0.7425184477034766,
+          "pairs": 14
+        }
+      }
+    },
+    "mbert_v1.1_s6142_20261130-1533": {
+      "backbone": "mbert",
+      "seed": "6142",
+      "variant": "multitask",
+      "missing_cs_type": 0,
+      "by_cs_type": {
+        "tag": {
+          "positions": 16663,
+          "true_switches": 1268,
+          "switch_rate": 0.07609674128308228,
+          "precision": 0.6573519627411843,
+          "recall": 0.7791798107255521,
+          "switch_f1": 0.7130999639119452,
+          "duration_acc": 0.5494233937397035,
+          "macro_pair_switch_f1": 0.7545296919016068,
+          "pairs": 14
+        },
+        "intra": {
+          "positions": 20465,
+          "true_switches": 1546,
+          "switch_rate": 0.07554361104324456,
+          "precision": 0.5048049745618994,
+          "recall": 0.5776196636481242,
+          "switch_f1": 0.538763197586727,
+          "duration_acc": 0.5292096219931272,
+          "macro_pair_switch_f1": 0.5281737326522427,
+          "pairs": 14
+        },
+        "inter": {
+          "positions": 18538,
+          "true_switches": 860,
+          "switch_rate": 0.04639119646132269,
+          "precision": 0.6282051282051282,
+          "recall": 0.7406976744186047,
+          "switch_f1": 0.67982924226254,
+          "duration_acc": 0.7565872020075283,
+          "macro_pair_switch_f1": 0.7179902922804197,
+          "pairs": 14
+        }
+      }
+    },
+    "mbert_v1.1_s6142_20261130-1539_swonly": {
+      "backbone": "mbert",
+      "seed": "6142",
+      "variant": "switch-only",
+      "missing_cs_type": 0,
+      "by_cs_type": {
+        "tag": {
+          "positions": 16663,
+          "true_switches": 1268,
+          "switch_rate": 0.07609674128308228,
+          "precision": 0.7209131075110456,
+          "recall": 0.7720820189274448,
+          "switch_f1": 0.7456207159177456,
+          "duration_acc": 0.2726523887973641,
+          "macro_pair_switch_f1": 0.7733614815776905,
+          "pairs": 14
+        },
+        "intra": {
+          "positions": 20465,
+          "true_switches": 1546,
+          "switch_rate": 0.07554361104324456,
+          "precision": 0.5649968294229549,
+          "recall": 0.5763260025873221,
+          "switch_f1": 0.5706051873198847,
+          "duration_acc": 0.44742268041237115,
+          "macro_pair_switch_f1": 0.559393560733456,
+          "pairs": 14
+        },
+        "inter": {
+          "positions": 18538,
+          "true_switches": 860,
+          "switch_rate": 0.04639119646132269,
+          "precision": 0.695364238410596,
+          "recall": 0.7325581395348837,
+          "switch_f1": 0.7134767836919592,
+          "duration_acc": 0.6813048933500627,
+          "macro_pair_switch_f1": 0.7396093259440686,
+          "pairs": 14
+        }
+      }
+    },
+    "xlmr_v1.1_s6140_20261130-1545": {
+      "backbone": "xlmr",
+      "seed": "6140",
+      "variant": "multitask",
+      "missing_cs_type": 0,
+      "by_cs_type": {
+        "tag": {
+          "positions": 14572,
+          "true_switches": 1279,
+          "switch_rate": 0.08777106780126269,
+          "precision": 0.6767819336626676,
+          "recall": 0.7498045347928068,
+          "switch_f1": 0.7114243323442137,
+          "duration_acc": 0.5337034099920698,
+          "macro_pair_switch_f1": 0.7474558162619648,
+          "pairs": 14
+        },
+        "intra": {
+          "positions": 18126,
+          "true_switches": 1555,
+          "switch_rate": 0.08578837029681122,
+          "precision": 0.5480649188514357,
+          "recall": 0.5646302250803859,
+          "switch_f1": 0.5562242635413367,
+          "duration_acc": 0.5423280423280423,
+          "macro_pair_switch_f1": 0.5453559953667516,
+          "pairs": 14
+        },
+        "inter": {
+          "positions": 16663,
+          "true_switches": 864,
+          "switch_rate": 0.05185140730960811,
+          "precision": 0.6649048625792812,
+          "recall": 0.7280092592592593,
+          "switch_f1": 0.6950276243093922,
+          "duration_acc": 0.7793764988009593,
+          "macro_pair_switch_f1": 0.7292421158900234,
+          "pairs": 14
+        }
+      }
+    },
+    "xlmr_v1.1_s6140_20261130-1553_swonly": {
+      "backbone": "xlmr",
+      "seed": "6140",
+      "variant": "switch-only",
+      "missing_cs_type": 0,
+      "by_cs_type": {
+        "tag": {
+          "positions": 14572,
+          "true_switches": 1279,
+          "switch_rate": 0.08777106780126269,
+          "precision": 0.7311248073959938,
+          "recall": 0.7419859265050821,
+          "switch_f1": 0.7365153279006597,
+          "duration_acc": 0.20618556701030927,
+          "macro_pair_switch_f1": 0.7680051775281153,
+          "pairs": 14
+        },
+        "intra": {
+          "positions": 18126,
+          "true_switches": 1555,
+          "switch_rate": 0.08578837029681122,
+          "precision": 0.5709549071618037,
+          "recall": 0.5536977491961415,
+          "switch_f1": 0.5621939275220372,
+          "duration_acc": 0.3948412698412698,
+          "macro_pair_switch_f1": 0.5499470946489031,
+          "pairs": 14
+        },
+        "inter": {
+          "positions": 16663,
+          "true_switches": 864,
+          "switch_rate": 0.05185140730960811,
+          "precision": 0.7068004459308808,
+          "recall": 0.7337962962962963,
+          "switch_f1": 0.720045428733674,
+          "duration_acc": 0.6390887290167866,
+          "macro_pair_switch_f1": 0.7572173459275687,
+          "pairs": 14
+        }
+      }
+    },
+    "xlmr_v1.1_s6141_20261130-1600": {
+      "backbone": "xlmr",
+      "seed": "6141",
+      "variant": "multitask",
+      "missing_cs_type": 0,
+      "by_cs_type": {
+        "tag": {
+          "positions": 14572,
+          "true_switches": 1279,
+          "switch_rate": 0.08777106780126269,
+          "precision": 0.6901509705248023,
+          "recall": 0.7505863956215794,
+          "switch_f1": 0.7191011235955056,
+          "duration_acc": 0.52101506740682,
+          "macro_pair_switch_f1": 0.7504888542620335,
+          "pairs": 14
+        },
+        "intra": {
+          "positions": 18126,
+          "true_switches": 1555,
+          "switch_rate": 0.08578837029681122,
+          "precision": 0.5412787088764742,
+          "recall": 0.5607717041800643,
+          "switch_f1": 0.5508528111181301,
+          "duration_acc": 0.5304232804232805,
+          "macro_pair_switch_f1": 0.5355074337940448,
+          "pairs": 14
+        },
+        "inter": {
+          "positions": 16663,
+          "true_switches": 864,
+          "switch_rate": 0.05185140730960811,
+          "precision": 0.6680805938494168,
+          "recall": 0.7291666666666666,
+          "switch_f1": 0.6972883231876038,
+          "duration_acc": 0.7733812949640287,
+          "macro_pair_switch_f1": 0.7273467976644822,
+          "pairs": 14
+        }
+      }
+    },
+    "xlmr_v1.1_s6141_20261130-1609_swonly": {
+      "backbone": "xlmr",
+      "seed": "6141",
+      "variant": "switch-only",
+      "missing_cs_type": 0,
+      "by_cs_type": {
+        "tag": {
+          "positions": 14572,
+          "true_switches": 1279,
+          "switch_rate": 0.08777106780126269,
+          "precision": 0.7320211960635882,
+          "recall": 0.7560594214229867,
+          "switch_f1": 0.7438461538461538,
+          "duration_acc": 0.4314036478984933,
+          "macro_pair_switch_f1": 0.7696542154719757,
+          "pairs": 14
+        },
+        "intra": {
+          "positions": 18126,
+          "true_switches": 1555,
+          "switch_rate": 0.08578837029681122,
+          "precision": 0.5748663101604278,
+          "recall": 0.5530546623794212,
+          "switch_f1": 0.5637495902982629,
+          "duration_acc": 0.30687830687830686,
+          "macro_pair_switch_f1": 0.5516765971066914,
+          "pairs": 14
+        },
+        "inter": {
+          "positions": 16663,
+          "true_switches": 864,
+          "switch_rate": 0.05185140730960811,
+          "precision": 0.7232346241457859,
+          "recall": 0.7349537037037037,
+          "switch_f1": 0.7290470723306545,
+          "duration_acc": 0.1750599520383693,
+          "macro_pair_switch_f1": 0.7569858155377923,
+          "pairs": 14
+        }
+      }
+    },
+    "xlmr_v1.1_s6142_20261130-1617": {
+      "backbone": "xlmr",
+      "seed": "6142",
+      "variant": "multitask",
+      "missing_cs_type": 0,
+      "by_cs_type": {
+        "tag": {
+          "positions": 14572,
+          "true_switches": 1279,
+          "switch_rate": 0.08777106780126269,
+          "precision": 0.6711140760507005,
+          "recall": 0.7865519937451134,
+          "switch_f1": 0.7242620590352772,
+          "duration_acc": 0.5273592386994449,
+          "macro_pair_switch_f1": 0.7610622037744348,
+          "pairs": 14
+        },
+        "intra": {
+          "positions": 18126,
+          "true_switches": 1555,
+          "switch_rate": 0.08578837029681122,
+          "precision": 0.5150837988826815,
+          "recall": 0.5929260450160772,
+          "switch_f1": 0.5512705530642751,
+          "duration_acc": 0.533068783068783,
+          "macro_pair_switch_f1": 0.5393751099233414,
+          "pairs": 14
+        },
+        "inter": {
+          "positions": 16663,
+          "true_switches": 864,
+          "switch_rate": 0.05185140730960811,
+          "precision": 0.6258503401360545,
+          "recall": 0.7453703703703703,
+          "switch_f1": 0.6804014791336503,
+          "duration_acc": 0.7577937649880095,
+          "macro_pair_switch_f1": 0.7137382962386785,
+          "pairs": 14
+        }
+      }
+    },
+    "xlmr_v1.1_s6142_20261130-1626_swonly": {
+      "backbone": "xlmr",
+      "seed": "6142",
+      "variant": "switch-only",
+      "missing_cs_type": 0,
+      "by_cs_type": {
+        "tag": {
+          "positions": 14572,
+          "true_switches": 1279,
+          "switch_rate": 0.08777106780126269,
+          "precision": 0.7164835164835165,
+          "recall": 0.764659890539484,
+          "switch_f1": 0.7397881996974282,
+          "duration_acc": 0.3013481363996828,
+          "macro_pair_switch_f1": 0.767142985926297,
+          "pairs": 14
+        },
+        "intra": {
+          "positions": 18126,
+          "true_switches": 1555,
+          "switch_rate": 0.08578837029681122,
+          "precision": 0.5562953995157385,
+          "recall": 0.5909967845659164,
+          "switch_f1": 0.5731212971624571,
+          "duration_acc": 0.27314814814814814,
+          "macro_pair_switch_f1": 0.5570334782376778,
+          "pairs": 14
+        },
+        "inter": {
+          "positions": 16663,
+          "true_switches": 864,
+          "switch_rate": 0.05185140730960811,
+          "precision": 0.6886291179596175,
+          "recall": 0.75,
+          "switch_f1": 0.718005540166205,
+          "duration_acc": 0.15827338129496402,
+          "macro_pair_switch_f1": 0.751560135844121,
+          "pairs": 14
+        }
+      }
+    }
+  },
+  "summary": {
+    "mbert | multitask": {
+      "inter": {
+        "switch_f1": {
+          "mean": 0.6888513434191599,
+          "std": 0.009563108475818375
+        },
+        "macro_pair_switch_f1": {
+          "mean": 0.7251781181885953,
+          "std": 0.007803108012756367
+        },
+        "duration_acc": {
+          "mean": 0.7540777917189461,
+          "std": 0.0054691329279054806
+        },
+        "switch_rate": {
+          "mean": 0.04639119646132269,
+          "std": 0.0
+        },
+        "positions": {
+          "mean": 18538,
+          "std": 0.0
+        },
+        "true_switches": {
+          "mean": 860,
+          "std": 0.0
+        },
+        "precision": {
+          "mean": 0.6549638854871143,
+          "std": 0.02443333972964753
+        },
+        "recall": {
+          "mean": 0.7271317829457364,
+          "std": 0.012102709299221723
+        }
+      },
+      "intra": {
+        "switch_f1": {
+          "mean": 0.544921576345533,
+          "std": 0.005684478774280935
+        },
+        "macro_pair_switch_f1": {
+          "mean": 0.5337028580632232,
+          "std": 0.004795887265886636
+        },
+        "duration_acc": {
+          "mean": 0.522794959908362,
+          "std": 0.005925551961685002
+        },
+        "switch_rate": {
+          "mean": 0.07554361104324456,
+          "std": 0.0
+        },
+        "positions": {
+          "mean": 20465,
+          "std": 0.0
+        },
+        "true_switches": {
+          "mean": 1546,
+          "std": 0.0
+        },
+        "precision": {
+          "mean": 0.5303280484411471,
+          "std": 0.022686825867758078
+        },
+        "recall": {
+          "mean": 0.561233290211298,
+          "std": 0.014249859113288776
+        }
+      },
+      "tag": {
+        "switch_f1": {
+          "mean": 0.7147938576488907,
+          "std": 0.0023541262329811164
+        },
+        "macro_pair_switch_f1": {
+          "mean": 0.7527903175807236,
+          "std": 0.001714118773668903
+        },
+        "duration_acc": {
+          "mean": 0.542833607907743,
+          "std": 0.005939952677864914
+        },
+        "switch_rate": {
+          "mean": 0.07609674128308228,
+          "std": 0.0
+        },
+        "positions": {
+          "mean": 16663,
+          "std": 0.0
+        },
+        "true_switches": {
+          "mean": 1268,
+          "std": 0.0
+        },
+        "precision": {
+          "mean": 0.6779718652655344,
+          "std": 0.018065365587827058
+        },
+        "recall": {
+          "mean": 0.756572029442692,
+          "std": 0.019594789856555446
+        }
+      }
+    },
+    "mbert | switch-only": {
+      "inter": {
+        "switch_f1": {
+          "mean": 0.7145937608007361,
+          "std": 0.0015283674727011403
+        },
+        "macro_pair_switch_f1": {
+          "mean": 0.7415935376856522,
+          "std": 0.001719691094131302
+        },
+        "duration_acc": {
+          "mean": 0.41948975324132165,
+          "std": 0.25330235724409494
+        },
+        "switch_rate": {
+          "mean": 0.04639119646132269,
+          "std": 0.0
+        },
+        "positions": {
+          "mean": 18538,
+          "std": 0.0
+        },
+        "true_switches": {
+          "mean": 860,
+          "std": 0.0
+        },
+        "precision": {
+          "mean": 0.686430105772245,
+          "std": 0.007740918085322509
+        },
+        "recall": {
+          "mean": 0.7453488372093023,
+          "std": 0.011452160234646642
+        }
+      },
+      "intra": {
+        "switch_f1": {
+          "mean": 0.5684237091804601,
+          "std": 0.00606461950019787
+        },
+        "macro_pair_switch_f1": {
+          "mean": 0.5582571653534055,
+          "std": 0.005274451481537264
+        },
+        "duration_acc": {
+          "mean": 0.4034364261168385,
+          "std": 0.03809941320009679
+        },
+        "switch_rate": {
+          "mean": 0.07554361104324456,
+          "std": 0.0
+        },
+        "positions": {
+          "mean": 20465,
+          "std": 0.0
+        },
+        "true_switches": {
+          "mean": 1546,
+          "std": 0.0
+        },
+        "precision": {
+          "mean": 0.5535059566967798,
+          "std": 0.010180251269887482
+        },
+        "recall": {
+          "mean": 0.5845191893057352,
+          "std": 0.016482548386042625
+        }
+      },
+      "tag": {
+        "switch_f1": {
+          "mean": 0.7440177201769334,
+          "std": 0.002460052205741107
+        },
+        "macro_pair_switch_f1": {
+          "mean": 0.7710320979648583,
+          "std": 0.0025578136079651257
+        },
+        "duration_acc": {
+          "mean": 0.23201537616694123,
+          "std": 0.037579598266722955
+        },
+        "switch_rate": {
+          "mean": 0.07609674128308228,
+          "std": 0.0
+        },
+        "positions": {
+          "mean": 16663,
+          "std": 0.0
+        },
+        "true_switches": {
+          "mean": 1268,
+          "std": 0.0
+        },
+        "precision": {
+          "mean": 0.715722367191436,
+          "std": 0.007823528753207302
+        },
+        "recall": {
+          "mean": 0.7747108307045215,
+          "std": 0.003890286169019162
+        }
+      }
+    },
+    "xlmr | multitask": {
+      "inter": {
+        "switch_f1": {
+          "mean": 0.6909058088768821,
+          "std": 0.009166973184775593
+        },
+        "macro_pair_switch_f1": {
+          "mean": 0.7234424032643947,
+          "std": 0.008457264786497666
+        },
+        "duration_acc": {
+          "mean": 0.7701838529176659,
+          "std": 0.011140975111723742
+        },
+        "switch_rate": {
+          "mean": 0.05185140730960811,
+          "std": 0.0
+        },
+        "positions": {
+          "mean": 16663,
+          "std": 0.0
+        },
+        "true_switches": {
+          "mean": 864,
+          "std": 0.0
+        },
+        "precision": {
+          "mean": 0.6529452655215842,
+          "std": 0.02351855764094802
+        },
+        "recall": {
+          "mean": 0.7341820987654321,
+          "std": 0.009706593846766285
+        }
+      },
+      "intra": {
+        "switch_f1": {
+          "mean": 0.5527825425745806,
+          "std": 0.0029879272904721876
+        },
+        "macro_pair_switch_f1": {
+          "mean": 0.5400795130280459,
+          "std": 0.004961922919926065
+        },
+        "duration_acc": {
+          "mean": 0.5352733686067019,
+          "std": 0.006251078870704499
+        },
+        "switch_rate": {
+          "mean": 0.08578837029681122,
+          "std": 0.0
+        },
+        "positions": {
+          "mean": 18126,
+          "std": 0.0
+        },
+        "true_switches": {
+          "mean": 1555,
+          "std": 0.0
+        },
+        "precision": {
+          "mean": 0.5348091422035305,
+          "std": 0.01741637270788861
+        },
+        "recall": {
+          "mean": 0.5727759914255091,
+          "std": 0.017556780475406878
+        }
+      },
+      "tag": {
+        "switch_f1": {
+          "mean": 0.7182625049916654,
+          "std": 0.00645981946501923
+        },
+        "macro_pair_switch_f1": {
+          "mean": 0.753002291432811,
+          "std": 0.0071429314775839445
+        },
+        "duration_acc": {
+          "mean": 0.5273592386994449,
+          "std": 0.006344171292624878
+        },
+        "switch_rate": {
+          "mean": 0.08777106780126269,
+          "std": 0.0
+        },
+        "positions": {
+          "mean": 14572,
+          "std": 0.0
+        },
+        "true_switches": {
+          "mean": 1279,
+          "std": 0.0
+        },
+        "precision": {
+          "mean": 0.6793489934127235,
+          "std": 0.009774619410738714
+        },
+        "recall": {
+          "mean": 0.7623143080531666,
+          "std": 0.020994091606094726
+        }
+      }
+    },
+    "xlmr | switch-only": {
+      "inter": {
+        "switch_f1": {
+          "mean": 0.7223660137435112,
+          "std": 0.005875176101663135
+        },
+        "macro_pair_switch_f1": {
+          "mean": 0.755254432436494,
+          "std": 0.003201448432297765
+        },
+        "duration_acc": {
+          "mean": 0.32414068745004,
+          "std": 0.27288211539853197
+        },
+        "switch_rate": {
+          "mean": 0.05185140730960811,
+          "std": 0.0
+        },
+        "positions": {
+          "mean": 16663,
+          "std": 0.0
+        },
+        "true_switches": {
+          "mean": 864,
+          "std": 0.0
+        },
+        "precision": {
+          "mean": 0.7062213960120947,
+          "std": 0.017310018449053423
+        },
+        "recall": {
+          "mean": 0.7395833333333334,
+          "std": 0.009039640828595666
+        }
+      },
+      "intra": {
+        "switch_f1": {
+          "mean": 0.5663549383275858,
+          "std": 0.005911237652134677
+        },
+        "macro_pair_switch_f1": {
+          "mean": 0.5528857233310908,
+          "std": 0.0036946850693545573
+        },
+        "duration_acc": {
+          "mean": 0.3249559082892416,
+          "std": 0.0628283671714752
+        },
+        "switch_rate": {
+          "mean": 0.08578837029681122,
+          "std": 0.0
+        },
+        "positions": {
+          "mean": 18126,
+          "std": 0.0
+        },
+        "true_switches": {
+          "mean": 1555,
+          "std": 0.0
+        },
+        "precision": {
+          "mean": 0.5673722056126567,
+          "std": 0.009790122232942459
+        },
+        "recall": {
+          "mean": 0.5659163987138264,
+          "std": 0.021722631194925464
+        }
+      },
+      "tag": {
+        "switch_f1": {
+          "mean": 0.7400498938147472,
+          "std": 0.0036724127108839727
+        },
+        "macro_pair_switch_f1": {
+          "mean": 0.7682674596421293,
+          "std": 0.0012759946662392722
+        },
+        "duration_acc": {
+          "mean": 0.31297911710282844,
+          "std": 0.11305863865192638
+        },
+        "switch_rate": {
+          "mean": 0.08777106780126269,
+          "std": 0.0
+        },
+        "positions": {
+          "mean": 14572,
+          "std": 0.0
+        },
+        "true_switches": {
+          "mean": 1279,
+          "std": 0.0
+        },
+        "precision": {
+          "mean": 0.7265431733143661,
+          "std": 0.008723439678629829
+        },
+        "recall": {
+          "mean": 0.7542350794891842,
+          "std": 0.011446542223611036
+        }
+      }
+    }
+  }
+}

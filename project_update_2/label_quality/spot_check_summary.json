@@ -1,0 +1,103 @@
+{
+  "per_pair": {
+    "es_en": {
+      "words": 183,
+      "wrong": 0,
+      "switches": 11,
+      "false_switches": 0
+    },
+    "vi_en": {
+      "words": 189,
+      "wrong": 0,
+      "switches": 26,
+      "false_switches": 8,
+      "name": 4,
+      "name-switch": 2,
+      "name-switch-2": 3
+    },
+    "ms_en": {
+      "words": 192,
+      "wrong": 0,
+      "switches": 14,
+      "false_switches": 1,
+      "name": 7,
+      "name-switch": 1
+    },
+    "hi_en": {
+      "words": 162,
+      "wrong": 0,
+      "switches": 41,
+      "false_switches": 6,
+      "name-switch-2": 3,
+      "name": 7
+    },
+    "fr_en": {
+      "words": 202,
+      "wrong": 0,
+      "switches": 13,
+      "false_switches": 2,
+      "name-switch-2": 1,
+      "name": 2
+    },
+    "de_en": {
+      "words": 167,
+      "wrong": 1,
+      "switches": 11,
+      "false_switches": 1,
+      "compound": 3,
+      "name": 4,
+      "name-switch": 1
+    },
+    "it_en": {
+      "words": 157,
+      "wrong": 0,
+      "switches": 13,
+      "false_switches": 0,
+      "acronym": 1,
+      "name": 2
+    },
+    "philippines_en": {
+      "words": 194,
+      "wrong": 0,
+      "switches": 42,
+      "false_switches": 0,
+      "acronym": 2,
+      "name": 3
+    }
+  },
+  "total": {
+    "words": 1446,
+    "wrong": 1,
+    "name": 29,
+    "false": 18,
+    "switches": 171,
+    "acronym": 3,
+    "compound": 3,
+    "loanword": 0,
+    "unsure": 0
+  },
+  "error_rate_ci95": [
+    0.00012208513098479709,
+    0.003907044671884703
+  ],
+  "examples": {
+    "name-switch": [
+      "vi_en:26e5d66e65bb:001901:001",
+      "vi_en:26e5d66e65bb:007337:001",
+      "ms_en:e7c9e2acc79a:003691:001",
+      "de_en:8e3f9a07c453:000646:001"
+    ],
+    "name-switch-2": [
+      "vi_en:26e5d66e65bb:002730:001",
+      "vi_en:26e5d66e65bb:004171:002",
+      "vi_en:26e5d66e65bb:008002:002",
+      "hi_en:c9491f7b14b0:006427:001",
+      "hi_en:c9491f7b14b0:008017:001",
+      "hi_en:c9491f7b14b0:004455:001",
+      "fr_en:62970a8adc63:006269:002"
+    ],
+    "wrong": [
+      "de_en:8e3f9a07c453:004445:004"
+    ]
+  }
+}

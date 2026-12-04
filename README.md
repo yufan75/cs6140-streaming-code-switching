@@ -1,12 +1,16 @@
 # cs6140-streaming-code-switching
 
-## Project Update 2 (current)
+## Final and Project Update 2 (current)
 
-The dual-head causal model, data-v1.1 and all Update 2 results are in [`project_update_2/`](project_update_2/).
+The dual-head causal model, data-v1.1, and all Update 2 and Final results are in [`project_update_2/`](project_update_2/).
 Start with [`project_update_2/README.md`](project_update_2/README.md): contents, how to reproduce Experiment A, and the results table.
+The Final work is in its [Final section](project_update_2/README.md#final).
 
 - Data standard: [`project_update_2/DATA_V1.1.md`](project_update_2/DATA_V1.1.md)
 - Run outputs: [`project_update_2/results/`](project_update_2/results/)
+- Final, 3 seeds (mean ± std): [`project_update_2/results/final_summary_test.md`](project_update_2/results/final_summary_test.md)
+- Inter vs intra-sentential: [`project_update_2/inter_intra/`](project_update_2/inter_intra/); label quality: [`project_update_2/label_quality/`](project_update_2/label_quality/)
+- Streaming demo and latency: [`project_update_2/demo.py`](project_update_2/demo.py)
 - Figures: [`project_update_2/figures/`](project_update_2/figures/)
 
 The sections below document the Update 1 data pipeline. In data-v1.1, French, German, Italian and Filipino were resampled and relabeled (see [`project_update_2/RELABEL_V1_1.md`](project_update_2/RELABEL_V1_1.md)), so the Lingua instructions for these four pairs describe Update 1 only.

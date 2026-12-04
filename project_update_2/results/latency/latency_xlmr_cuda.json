@@ -1,0 +1,37 @@
+{
+  "backbone": "xlmr",
+  "weights": "trained run xlmr_v1.1_s6140_20261113-1823",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.6.0+cu126",
+  "repeats": 100,
+  "dtype": "float32",
+  "batch_size": 1,
+  "kv_cache": false,
+  "rows": [
+    {
+      "prefix_len": 16,
+      "mean_ms": 17.501718000276014,
+      "p50_ms": 16.794699942693114,
+      "p95_ms": 27.699299971573055
+    },
+    {
+      "prefix_len": 32,
+      "mean_ms": 17.090572003507987,
+      "p50_ms": 16.640400048345327,
+      "p95_ms": 24.76090006530285
+    },
+    {
+      "prefix_len": 64,
+      "mean_ms": 19.170240006642416,
+      "p50_ms": 18.092500045895576,
+      "p95_ms": 29.0038000093773
+    },
+    {
+      "prefix_len": 126,
+      "mean_ms": 19.27498999866657,
+      "p50_ms": 18.449799972586334,
+      "p95_ms": 27.887400006875396
+    }
+  ]
+}

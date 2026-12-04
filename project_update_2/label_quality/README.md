@@ -29,9 +29,10 @@ outside the repo (dataset license). `spot_check_sample.py` refuses to write insi
 Each word answers one question: is the label right for English vs. the pair's other language?
 The rules are applied in this order.
 
-1. **Names first.** Person, place, team, company and product names should be `UNKNOWN`,
-   whatever their spelling. A name labelled as a language is not counted as wrong (the labelling
-   guidelines did not define names); it is recorded with a note:
+1. **Names first.** The labelling prompt (report, "LLM-based LID for Latin-script Text") judges
+   names by their written form: English form → `en`, native form → the other language, the same in
+   both or from a third language → `UNKNOWN`. A name labelled this way is **not counted as wrong**.
+   The check records what a stricter rule, *every name is language-neutral*, would change:
    - `name`: a name that does not change the switch labels;
    - `name-switch`: a name labelled as a language at the start or end of a sentence, adding
      **one** false switch;
@@ -52,10 +53,14 @@ The rules are applied in this order.
 
 - **Word labels are accurate:** 1 wrong label in 1,446 words (0.07%, 95% Wilson CI 0.01–0.39%):
   a common German compound labelled `UNKNOWN`.
-- **Names are the main problem:** 18 of 171 word-level switches in the sample (10.5%) are false
-  switches created by names labelled as a language. English-looking names (and English words inside
-  names) tend to be labelled `en`, other names `UNKNOWN`, sometimes within the same name or sentence.
-  The false switches cluster in vi–en (8 of 26) and hi–en (6 of 41).
+- **The name rule creates switches:** names mostly follow the prompt's rule, so English-form names,
+  and English words inside names (`Galaxy`, `South`), are labelled `en`, and other names `UNKNOWN`;
+  one name can therefore be split (an English first name `en`, a foreign surname `UNKNOWN`). Inside a
+  non-English sentence such a name adds a switch the speaker did not make: 18 of 171 word-level
+  switches in the sample (10.5%), clustered in vi–en (8 of 26) and hi–en (6 of 41). A rule that
+  treats every name as neutral would remove them. This is a rule choice, not a labelling error; the
+  only exceptions seen are a few inconsistent cases (the same team name `en` in one sentence and
+  `UNKNOWN` in another).
 - **The hard pairs are not explained by this:** philippines–en has 0 and ms–en 1 false switch.
 - Short single-word insertions of common English words are labelled, as intended by the relabelling.
 
@@ -63,7 +68,8 @@ The rules are applied in this order.
 
 - Small sample (10 sequences per pair) and a single annotator, so no inter-annotator agreement.
 - The annotator judged English vs. non-English only, not the non-English language in detail.
-- The rules for names, loanwords and acronyms were fixed during this check, not during labelling.
+- The stricter name rule and the acronym notes were fixed during this check, not during labelling;
+  the loanword rule matches the prompt ("English words kept in English form → e").
 - "Switches in sample" counts label changes between consecutive words (`UNKNOWN` skipped); it
   approximates, but is not identical to, the subword switch labels.
 

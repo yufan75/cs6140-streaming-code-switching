@@ -1,0 +1,13 @@
+run,model,seed,threshold,predictions_available,raw_labels_available
+mbert_v1.1_s6140_20261130-1508,mbert_multitask,6140,0.34,True,True
+mbert_v1.1_s6140_20261130-1514_swonly,mbert_switch_only,6140,0.34,True,True
+mbert_v1.1_s6141_20261130-1520,mbert_multitask,6141,0.34,True,True
+mbert_v1.1_s6141_20261130-1527_swonly,mbert_switch_only,6141,0.32,True,True
+mbert_v1.1_s6142_20261130-1533,mbert_multitask,6142,0.32,True,True
+mbert_v1.1_s6142_20261130-1539_swonly,mbert_switch_only,6142,0.35,True,True
+xlmr_v1.1_s6140_20261130-1545,xlmr_multitask,6140,0.35,True,True
+xlmr_v1.1_s6140_20261130-1553_swonly,xlmr_switch_only,6140,0.42,True,True
+xlmr_v1.1_s6141_20261130-1600,xlmr_multitask,6141,0.31,True,True
+xlmr_v1.1_s6141_20261130-1609_swonly,xlmr_switch_only,6141,0.36,True,True
+xlmr_v1.1_s6142_20261130-1617,xlmr_multitask,6142,0.29,True,True
+xlmr_v1.1_s6142_20261130-1626_swonly,xlmr_switch_only,6142,0.34,True,True

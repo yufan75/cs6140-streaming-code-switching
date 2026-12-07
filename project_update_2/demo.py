@@ -11,8 +11,10 @@ Streaming demo (needs a trained run folder with best.pt):
   outputs. With the causal mask they must match, which shows that no prediction
   used future subwords.
 
-  python project_update_2/demo.py --run project_update_2/checkpoints/mbert_v1.1_s6140_20261130-1508 --examples
+  python project_update_2/demo.py --run project_update_2/checkpoints/mbert_v1.1_s6140_20261113-1805 --examples
   python project_update_2/demo.py --run <run folder> --text "我今天下午要去 gym 然後晚上有 meeting"
+  python project_update_2/demo.py --run <run folder> --interactive   # type sentences, empty line quits
+  (web page version for a live demo: demo_app.py)
 
 Latency benchmark (random token IDs, no text; speed does not depend on trained weights):
   Times one streaming step = one forward pass over a prefix of L subwords.
@@ -49,6 +51,13 @@ EXAMPLES = [
     '我今天下午要去 gym 然後晚上有一個 meeting 要開',
     'Vamos a la playa this weekend con mis amigos',
     '明日の presentation の slides はもう ready です',
+    '오늘 meeting 끝나고 같이 lunch 먹을래요',
+    '我聽日要 present 個 project 好緊張',
+    'Hôm nay mình có một cái deadline rất gấp nên không đi được',
+    'Je suis trop fatigué, I need a nap before my next class',
+    'Ich habe heute keine Zeit weil ich noch ein paar emails schreiben muss',
+    'Сегодня у меня был очень busy день на работе',
+    'Mamaya na lang tayo mag-usap kasi may meeting pa ako',
 ]
 
 
@@ -162,6 +171,8 @@ def main():
     p.add_argument('--run', help='run folder with best.pt')
     p.add_argument('--text', action='append', help='a sentence to stream (repeatable)')
     p.add_argument('--examples', action='store_true', help='stream the built-in example sentences')
+    p.add_argument('--interactive', action='store_true',
+                   help='load the model once, then stream each line you type (empty line quits)')
     p.add_argument('--bench', action='store_true', help='run the latency benchmark')
     p.add_argument('--backbone', choices=sorted(BACKBONES), help='--bench without --run')
     p.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
@@ -190,6 +201,17 @@ def main():
         raise SystemExit('the streaming demo needs a trained --run')
     for text in texts:
         stream(model, tok, text, threshold, a.device, max_len)
+    if a.interactive:
+        if not a.run:
+            raise SystemExit('--interactive needs a trained --run')
+        while True:
+            try:
+                text = input('\nType a sentence (empty line quits): ').strip()
+            except EOFError:
+                break
+            if not text:
+                break
+            stream(model, tok, text, threshold, a.device, max_len)
     if a.bench:
         rows = bench(model, tok, a.device, a.lengths, a.repeats)
         if a.bench_out:
@@ -198,8 +220,8 @@ def main():
                     'torch': torch.__version__, 'repeats': a.repeats, 'dtype': 'float32',
                     'batch_size': 1, 'kv_cache': False, 'rows': rows}
             Path(a.bench_out).write_text(json.dumps(info, indent=2) + '\n', encoding='utf-8')
-    if not texts and not a.bench:
-        raise SystemExit('nothing to do: give --text, --examples or --bench')
+    if not texts and not a.bench and not a.interactive:
+        raise SystemExit('nothing to do: give --text, --examples, --interactive or --bench')
 
 
 if __name__ == '__main__':

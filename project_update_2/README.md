@@ -32,6 +32,7 @@ Code: [`model.py`](model.py), [`losses.py`](losses.py). Checks: [`tests/check_ca
 | `inter_intra/` | Final: switch prediction by SwitchLingua `cs_type` (inter / intra / tag) and by punctuation before the switch |
 | `label_quality/` | Final: human spot check of the LLM language labels (ids and counts only) |
 | `demo.py` | Final: streaming demo and latency benchmark → `results/latency/` |
+| `demo_app.py`, `start_demo.bat`, `requirements_demo.txt` | Final: the same demo as a local web page, for the live presentation |
 | `runs/`, `checkpoints/` | Local only, ignored by Git: predictions and `best.pt` files from the team Drive |
 
 ## Reproduce Experiment A
@@ -144,8 +145,25 @@ Each step reads only the prefix. At the end, one full-sentence pass is compared 
 step-by-step outputs; with the causal mask they match (max difference about 1e-7).
 The built-in examples were written for the demo and are not from SwitchLingua.
 
+For a live demo, [`demo_app.py`](demo_app.py) shows the same thing on a local web page
+(http://127.0.0.1:7860). Pick one of the 10 example sentences (10 of the 14 pairs, written
+for the demo; none appears in data-v1.1) and press Stream: mBERT and XLM-R read it side by side,
+one subword at a time, shaded by p_switch, with a marker and the length bin at each predicted
+switch. Pause / Resume holds both between two steps. The models get the raw text only.
+After the stream, the page scores both models against an answer key: a hand-made word-level
+language labeling of each example, turned into subword labels with the same pipeline functions
+and policies as data-v1.1 (`align` + `labels`, `inherit_previous`, `observed`). It shows caught /
+missed / false-alarm switches and correct lengths side by side, next to each model's test-set
+switch F1; one sentence has too few switches to rank the models. Each step's model time is
+measured after one untimed pass, because the GPU clocks down during the viewing pause.
+Install `requirements_demo.txt` first. On Windows, `start_demo.bat` starts it offline
+(`HF_HUB_OFFLINE=1`) and opens the browser.
+
 ```bash
+pip install -r project_update_2/requirements_demo.txt
+python project_update_2/demo_app.py          # web page; uses the two checkpoints below by default
 python project_update_2/demo.py --run project_update_2/checkpoints/<run_id> --examples
+python project_update_2/demo.py --run project_update_2/checkpoints/<run_id> --interactive   # type sentences
 python project_update_2/demo.py --run project_update_2/checkpoints/<run_id> --text "your sentence"
 # Latency: one streaming step = one forward pass over a prefix of L subwords (random token IDs)
 python project_update_2/demo.py --run project_update_2/checkpoints/<run_id> --bench --device cuda \

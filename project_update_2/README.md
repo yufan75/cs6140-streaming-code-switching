@@ -31,6 +31,7 @@ Code: [`model.py`](model.py), [`losses.py`](losses.py). Checks: [`tests/check_ca
 | `aggregate_seeds.py` | Final: mean ± std over seeds → `results/final_summary_{test,validation}.{md,json}` |
 | `inter_intra/` | Final: switch prediction by SwitchLingua `cs_type` (inter / intra / tag) and by punctuation before the switch |
 | `label_quality/` | Final: human spot check of the LLM language labels (ids and counts only) |
+| `error_analysis/` | Final: error patterns by language pair, switch direction and shared errors between models |
 | `demo.py` | Final: streaming demo and latency benchmark → `results/latency/` |
 | `demo_app.py`, `start_demo.bat`, `requirements_demo.txt` | Final: the same demo as a local web page, for the live presentation |
 | `runs/`, `checkpoints/` | Local only, ignored by Git: predictions and `best.pt` files from the team Drive |
@@ -142,7 +143,8 @@ in Git. Summary: [`label_quality/spot_check_summary.md`](label_quality/spot_chec
 prints p_switch for the next subword and, when p_switch is at or above the run's validation
 threshold, the predicted length bin of the new segment (S = 1–2, M = 3–6, L = 7+ subwords).
 Each step reads only the prefix. At the end, one full-sentence pass is compared with the
-step-by-step outputs; with the causal mask they match (max difference about 1e-7).
+step-by-step outputs; with the causal mask they match (max difference at most 5e-7 on the 10
+examples, for both backbones: floating-point rounding).
 The built-in examples were written for the demo and are not from SwitchLingua.
 
 For a live demo, [`demo_app.py`](demo_app.py) shows the same thing on a local web page

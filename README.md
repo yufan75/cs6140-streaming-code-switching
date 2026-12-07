@@ -10,7 +10,9 @@ The Final work is in its [Final section](project_update_2/README.md#final).
 - Run outputs: [`project_update_2/results/`](project_update_2/results/)
 - Final, 3 seeds (mean ± std): [`project_update_2/results/final_summary_test.md`](project_update_2/results/final_summary_test.md)
 - Inter vs intra-sentential: [`project_update_2/inter_intra/`](project_update_2/inter_intra/); label quality: [`project_update_2/label_quality/`](project_update_2/label_quality/)
-- Streaming demo and latency: [`project_update_2/demo.py`](project_update_2/demo.py)
+- Error analysis (by pair, switch direction, shared errors): [`project_update_2/error_analysis/`](project_update_2/error_analysis/)
+- Streaming demo and latency: [`project_update_2/demo.py`](project_update_2/demo.py) (web page: [`demo_app.py`](project_update_2/demo_app.py))
+- Performance JSON files: every run's `metrics_{validation,test}.json` in [`project_update_2/results/`](project_update_2/results/), the three-seed summary `final_summary_{test,validation}.json`, and latency in [`results/latency/`](project_update_2/results/latency/)
 - Figures: [`project_update_2/figures/`](project_update_2/figures/)
 
 The sections below document the Update 1 data pipeline. In data-v1.1, French, German, Italian and Filipino were resampled and relabeled (see [`project_update_2/RELABEL_V1_1.md`](project_update_2/RELABEL_V1_1.md)), so the Lingua instructions for these four pairs describe Update 1 only.

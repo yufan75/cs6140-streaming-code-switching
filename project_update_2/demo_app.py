@@ -133,7 +133,7 @@ and reads them one at a time; at every step it sees only the subwords up to the 
   benchmark warms up the same way). The delay between steps (slider) is only for viewing and is
   not included.
 - *Look-ahead check*: after the stream, the whole sentence is run once in one pass. With the
-  causal mask the numbers must equal the step-by-step ones; a max difference near 1e-7 is
+  causal mask the numbers must equal the step-by-step ones; a max difference below 1e-6 is
   floating-point rounding, so no prediction used later subwords.
 - *Caught / Missed / False alarms / Length right*: the predictions scored against the answer
   key. One sentence has only a few switches, so these counts cannot rank the models; the

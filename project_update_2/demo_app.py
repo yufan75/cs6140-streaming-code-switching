@@ -6,8 +6,8 @@ one subword at a time. After each subword a model shows p_switch for the boundar
 the next subword; when p_switch >= the run's validation threshold it marks a predicted
 switch and the predicted length of the new segment (S = 1-2, M = 3-6, L = 7+ subwords).
 The models get the raw text only. The ms shown are the real model time per step; the
-pause between steps is only there so the audience can follow (slider). The Pause button
-holds the stream between two steps and Resume continues it.
+delay between steps is only there so the audience can follow (slider). Clear stops the
+stream and empties both panels.
 
 After the stream, the predictions are scored against an answer key: a word-level
 language labeling of each example that we made by hand, turned into subword switch and
@@ -45,7 +45,7 @@ from pipeline import align, labels  # noqa: E402  (project_update_1, put on sys.
 DEFAULT_RUNS = {'mBERT': HERE / 'checkpoints' / 'mbert_v1.1_s6140_20261113-1805',
                 'XLM-R': HERE / 'checkpoints' / 'xlmr_v1.1_s6140_20261113-1823'}
 MODELS = {}  # name -> dict(model, tok, threshold, max_len, device, run, test)
-PAUSED = {}  # browser session -> True while the stream is paused
+RUN_ID = {}  # browser session -> id of the current stream; Clear bumps it to stop an old one
 
 # Answer key: word-level language of every example (made by hand; spaces and
 # punctuation are NEUTRAL and take the language of the word before, as in data-v1.1).
@@ -64,27 +64,13 @@ ANSWER_KEY = {
     '오늘 meeting 끝나고 같이 lunch 먹을래요':
         [('오늘', 'ko'), (' ', N), ('meeting', 'en'), (' ', N), ('끝나고 같이', 'ko'), (' ', N),
          ('lunch', 'en'), (' ', N), ('먹을래요', 'ko')],
-    '我聽日要 present 個 project 好緊張':
-        [('我聽日要', 'yue'), (' ', N), ('present', 'en'), (' ', N), ('個', 'yue'), (' ', N),
-         ('project', 'en'), (' ', N), ('好緊張', 'yue')],
-    'Hôm nay mình có một cái deadline rất gấp nên không đi được':
-        [('Hôm nay mình có một cái', 'vi'), (' ', N), ('deadline', 'en'), (' ', N),
-         ('rất gấp nên không đi được', 'vi')],
-    'Je suis trop fatigué, I need a nap before my next class':
-        [('Je suis trop fatigué', 'fr'), (', ', N), ('I need a nap before my next class', 'en')],
-    'Ich habe heute keine Zeit weil ich noch ein paar emails schreiben muss':
-        [('Ich habe heute keine Zeit weil ich noch ein paar', 'de'), (' ', N), ('emails', 'en'),
-         (' ', N), ('schreiben muss', 'de')],
-    'Сегодня у меня был очень busy день на работе':
-        [('Сегодня у меня был очень', 'ru'), (' ', N), ('busy', 'en'), (' ', N),
-         ('день на работе', 'ru')],
-    'Mamaya na lang tayo mag-usap kasi may meeting pa ako':
-        [('Mamaya na lang tayo mag-usap kasi may', 'fil'), (' ', N), ('meeting', 'en'), (' ', N),
-         ('pa ako', 'fil')],
 }
+# The page offers only the first four examples of demo.py (zh, es, ja, ko) to keep it
+# short; demo.py --examples still runs all ten.
+PAGE_EXAMPLES = EXAMPLES[:4]
 for _text, _segs in ANSWER_KEY.items():
     assert ''.join(part for part, _ in _segs) == _text, _text
-assert set(ANSWER_KEY) == set(EXAMPLES), 'every example needs an answer key'
+assert set(ANSWER_KEY) == set(PAGE_EXAMPLES), 'every example on the page needs an answer key'
 
 CSS = """
 .cs-wrap {font-family: system-ui, sans-serif; color: #1f2937; background: #ffffff;
@@ -123,7 +109,6 @@ CSS = """
 .cs-h {color: #111827 !important;}
 .cs-name, .cs-tok .p {color: #374151 !important;}
 .cs-wrap .cs-status b.sw, .cs-gap .lab {color: #b45309 !important;}
-.cs-wrap .cs-status b.pause {color: #2563eb !important;}
 .cs-wrap .cs-status b.done {color: #15803d !important;}
 .cs-res th, .cs-note, .cs-empty {color: #6b7280 !important;}
 .cs-res .ok {color: #15803d !important; font-weight: 700;}
@@ -144,8 +129,8 @@ and reads them one at a time; at every step it sees only the subwords up to the 
 
 **Side-by-side comparison**
 - *Model time per step*: real time of one forward pass over everything read so far, measured
-  after one untimed pass (the GPU idles and slows down during the viewing pause; the latency
-  benchmark warms up the same way). The pause between steps (slider) is only for viewing and is
+  after one untimed pass (the GPU idles and slows down during the viewing delay; the latency
+  benchmark warms up the same way). The delay between steps (slider) is only for viewing and is
   not included.
 - *Look-ahead check*: after the stream, the whole sentence is run once in one pass. With the
   causal mask the numbers must equal the step-by-step ones; a max difference near 1e-7 is
@@ -253,15 +238,13 @@ def strip(name, s):
                   f'P(switch next) = <b>{r["p"]:.2f}</b> → ')
         status += (f'<b class="sw">switch next, {DURATION[r["k"]]}</b>' if r['p'] >= m['threshold']
                    else 'no switch')
-    if s.get('paused'):
-        status += ' · <b class="pause">Paused</b>'
     return (f'<div class="cs-wrap"><div class="cs-name">{html.escape(name)} · threshold '
             f'{m["threshold"]}</div><div class="cs-status">{status}</div>'
             f'<div class="cs-strip">{"".join(parts)}</div></div>')
 
 
-def strips(state, paused=False):
-    return ''.join(strip(name, dict(s, paused=paused)) for name, s in state.items())
+def strips(state):
+    return ''.join(strip(name, s) for name, s in state.items())
 
 
 def comparison(state, done):
@@ -362,20 +345,20 @@ def idle_view():
             'sentence streams.</div></div>')
 
 
-def toggle_pause(request: gr.Request):
+def clear(request: gr.Request):
+    """Stop a running stream and empty both panels."""
     sid = request.session_hash
-    PAUSED[sid] = not PAUSED.get(sid, False)
-    return gr.update(value='Resume' if PAUSED[sid] else 'Pause')
+    RUN_ID[sid] = RUN_ID.get(sid, 0) + 1  # the old stream sees this and stops
+    return idle_view()
 
 
 def run_stream(text, pause_ms, request: gr.Request):
     sid = request.session_hash
-    PAUSED[sid] = False
-    idle = gr.update(value='Pause', interactive=False)
-    live = gr.update(value='Pause', interactive=True)
+    RUN_ID[sid] = my_id = RUN_ID.get(sid, 0) + 1
+    stopped = lambda: RUN_ID.get(sid) != my_id  # noqa: E731  (Clear or a new Stream)
     text = (text or '').strip()
     if not text:
-        yield *idle_view(), idle
+        yield idle_view()
         return
     state = {}
     for name, m in MODELS.items():
@@ -384,6 +367,8 @@ def run_stream(text, pause_ms, request: gr.Request):
 
     # Both models read their next subword at every tick (their subword counts can differ).
     for t in range(max(len(s['ids']) for s in state.values())):
+        if stopped():
+            return
         for name, s in state.items():
             if t >= len(s['ids']):
                 continue
@@ -401,13 +386,13 @@ def run_stream(text, pause_ms, request: gr.Request):
             k = max(range(3), key=lambda i: pd[i])
             s['rows'].append({'p': p, 'k': k, 'pdur': pd[k],
                               'ms': 1000 * (time.perf_counter() - t0)})
-        yield strips(state), comparison(state, False), live
+        if stopped():
+            return
+        yield strips(state), comparison(state, False)
         time.sleep(max(0, pause_ms) / 1000)
-        if PAUSED.get(sid):
-            yield strips(state, paused=True), comparison(state, False), gr.update()
-            while PAUSED.get(sid):
-                time.sleep(0.1)
 
+    if stopped():
+        return
     for name, s in state.items():
         m, ids = MODELS[name], s['ids']
         # Same sentence in one pass: with the causal mask the outputs must match.
@@ -420,7 +405,7 @@ def run_stream(text, pause_ms, request: gr.Request):
         # Scoring happens only now, after every prediction is made.
         s['key'] = answer_key(m['tok'], text, ids)
         s['score'] = score(s['rows'], s['key'], m['threshold']) if s['key'] else None
-    yield strips(state), comparison(state, True) + answer_key_panel(state), idle
+    yield strips(state), comparison(state, True) + answer_key_panel(state)
 
 
 def build():
@@ -429,23 +414,24 @@ def build():
         gr.Markdown('## Group 8 - Streaming code-switch prediction\n'
                     'Both models read the sentence one subword at a time and only see what has '
                     'arrived so far.')
-        text = gr.Textbox(label='Sentence (pick an example below)', value=EXAMPLES[0],
+        text = gr.Textbox(label='Sentence (pick an example below)', value=PAGE_EXAMPLES[0],
                           interactive=False)
-        gr.Examples([[e] for e in EXAMPLES], inputs=text, examples_per_page=len(EXAMPLES),
+        gr.Examples([[e] for e in PAGE_EXAMPLES], inputs=text,
+                    examples_per_page=len(PAGE_EXAMPLES),
                     label='Example sentences (written for this demo)')
         with gr.Row():
             pause = gr.Slider(0, 1000, value=350, step=50, scale=4,
-                              label='Pause between subwords (ms, for viewing only)')
+                              label='Delay between subwords (ms, for viewing only)')
             with gr.Column(scale=1, min_width=160):
                 go = gr.Button('Stream', variant='primary')
-                hold = gr.Button('Pause', interactive=False)
+                wipe = gr.Button('Clear')
         first, second = idle_view()
         view = gr.HTML(first)
         res = gr.HTML(second)
         with gr.Accordion('How to read this page', open=False):
             gr.Markdown(HELP)
-        go.click(run_stream, [text, pause], [view, res, hold])
-        hold.click(toggle_pause, None, hold, queue=False)
+        streaming = go.click(run_stream, [text, pause], [view, res])
+        wipe.click(clear, None, [view, res], queue=False, cancels=[streaming])
     return app
 
 

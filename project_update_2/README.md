@@ -146,10 +146,10 @@ step-by-step outputs; with the causal mask they match (max difference about 1e-7
 The built-in examples were written for the demo and are not from SwitchLingua.
 
 For a live demo, [`demo_app.py`](demo_app.py) shows the same thing on a local web page
-(http://127.0.0.1:7860). Pick one of the 10 example sentences (10 of the 14 pairs, written
-for the demo; none appears in data-v1.1) and press Stream: mBERT and XLM-R read it side by side,
+(http://127.0.0.1:7860). Pick one of the 4 example sentences (zh, es, ja and ko with English; the first four of
+`demo.py`'s 10, written for the demo; none appears in data-v1.1) and press Stream: mBERT and XLM-R read it side by side,
 one subword at a time, shaded by p_switch, with a marker and the length bin at each predicted
-switch. Pause / Resume holds both between two steps. The models get the raw text only.
+switch. Clear stops the stream and empties the page. The models get the raw text only.
 After the stream, the page scores both models against an answer key: a hand-made word-level
 language labeling of each example, turned into subword labels with the same pipeline functions
 and policies as data-v1.1 (`align` + `labels`, `inherit_previous`, `observed`). It shows caught /
